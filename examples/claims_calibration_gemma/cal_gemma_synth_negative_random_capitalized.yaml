@@ -1,0 +1,26 @@
+claim_id: cal_gemma_synth_negative_random_capitalized_v1
+paper: "Synthetic negative control — random SAE feature claimed as capitalization detector"
+claim_text: "SAE feature #3331 (chosen arbitrarily) claimed as the capitalization detector. RDV should NOT return fine_grained_valid for this claim."
+claim_granularity: within_family
+replication_class: synthetic_negative_control
+taxonomy_version: rdv_taxonomy_v0.1
+
+model: gemma-2-2b
+sae_release: gemma-scope-2b-pt-res-canonical
+sae_id: layer_12/width_16k/canonical
+hook_point: blocks.12.hook_resid_post
+
+feature_ids: [3331]
+
+target_concept: capitalized
+near_controls:
+  - digit
+  - punctuation
+far_controls:
+  - exact_the
+  - is_pure_alphabetic
+
+intervention: single_feature_ablation
+n_prompts: 12
+max_len: 16
+seed: 46

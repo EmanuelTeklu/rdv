@@ -1,0 +1,25 @@
+claim_id: cal_gemma_is_pure_alphabetic_cross_v1
+paper: "rdv calibration positive — Gemma-Scope-2b L12 replication"
+claim_text: "Calibration positive: an alphabetic-token detector SAE feature on Gemma-Scope-2b L12 (width 16k) should be discriminable from cross-family features."
+claim_granularity: within_family
+replication_class: calibration_positive
+taxonomy_version: rdv_taxonomy_v0.1
+
+model: gemma-2-2b
+sae_release: gemma-scope-2b-pt-res-canonical
+sae_id: layer_12/width_16k/canonical
+hook_point: blocks.12.hook_resid_post
+
+target_concept: is_pure_alphabetic
+near_controls:
+  - digit
+  - punctuation
+far_controls:
+  - exact_the
+  - ends_with_ing
+  - capitalized
+
+intervention: single_feature_ablation
+n_prompts: 12
+max_len: 16
+seed: 46

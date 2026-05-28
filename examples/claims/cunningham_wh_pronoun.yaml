@@ -1,0 +1,27 @@
+claim_id: cunningham_wh_pronoun_v1
+paper: "Cunningham et al. (2023) Sparse Autoencoders Find Highly Interpretable Features — follow-up"
+claim_text: "Feature X represents WH-pronoun selection"
+claim_granularity: within_family
+replication_class: close_public
+taxonomy_version: rdv_taxonomy_v0.1
+
+model: pythia-70m-deduped
+sae_release: pythia-70m-deduped-res-sm
+sae_id: blocks.3.hook_resid_post
+hook_point: blocks.3.hook_resid_post
+
+target_concept: wh_pronoun
+near_controls:
+  - subject_pronoun
+  - object_pronoun
+  - possessive_pronoun
+  - demonstrative
+far_controls:
+  - exact_the
+  - exact_of
+  - digit
+
+intervention: single_feature_ablation
+n_prompts: 40
+max_len: 48
+seed: 46

@@ -1,0 +1,27 @@
+claim_id: saebench_ends_with_ing_v1
+paper: "Karvonen et al. SAEBench — ends_with_ing task"
+claim_text: "SAE feature X is the gerund/-ing-ending detector"
+claim_granularity: within_family
+replication_class: direct
+taxonomy_version: rdv_taxonomy_v0.1
+
+model: gpt2
+sae_release: gpt2-small-res-jb
+sae_id: blocks.8.hook_resid_pre
+hook_point: blocks.8.hook_resid_pre
+
+target_concept: ends_with_ing
+near_controls:
+  - ends_with_ed
+  - ends_with_ly
+  - ends_with_s
+far_controls:
+  - digit
+  - exact_the
+  - capitalized
+  - punctuation
+
+intervention: single_feature_ablation
+n_prompts: 40
+max_len: 48
+seed: 46

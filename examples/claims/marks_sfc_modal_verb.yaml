@@ -1,0 +1,28 @@
+claim_id: marks_sfc_modal_verb_v1
+paper: "Marks et al. (2024) Sparse Feature Circuits (ICLR 2025) — follow-up"
+claim_text: "Feature X represents modal-verb selection"
+claim_granularity: within_family
+replication_class: close_public
+taxonomy_version: rdv_taxonomy_v0.1
+
+model: gpt2
+sae_release: gpt2-small-res-jb
+sae_id: blocks.8.hook_resid_pre
+hook_point: blocks.8.hook_resid_pre
+
+target_concept: modal_verb
+near_controls:
+  - singular_subj
+  - plural_subj
+  - possessive
+  - demonstrative
+far_controls:
+  - exact_the
+  - exact_of
+  - digit
+  - capitalized
+
+intervention: single_feature_ablation
+n_prompts: 40
+max_len: 48
+seed: 46

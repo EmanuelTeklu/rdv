@@ -1,0 +1,25 @@
+claim_id: cal_gemma_exact_the_within_v1
+paper: "rdv calibration diagnostic — Gemma-Scope-2b L12 within-family hard test"
+claim_text: "Calibration diagnostic: an exact-'the'-token detector SAE feature on Gemma-Scope-2b L12, tested against within-family function-word neighbours (exact_of, exact_and). Probes whether the larger Gemma SAE separates within-family function words."
+claim_granularity: within_family
+replication_class: calibration_within_family_diagnostic
+taxonomy_version: rdv_taxonomy_v0.1
+
+model: gemma-2-2b
+sae_release: gemma-scope-2b-pt-res-canonical
+sae_id: layer_12/width_16k/canonical
+hook_point: blocks.12.hook_resid_post
+
+target_concept: exact_the
+near_controls:
+  - exact_of
+  - exact_and
+far_controls:
+  - digit
+  - punctuation
+  - capitalized
+
+intervention: single_feature_ablation
+n_prompts: 12
+max_len: 16
+seed: 46

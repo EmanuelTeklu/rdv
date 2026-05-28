@@ -1,0 +1,20 @@
+claim_id: exp1_punctuation_L12
+paper: "Exp 1 cross-concept — punctuation at Gemma-Scope L12"
+claim_text: "Cross-concept replication: punctuation target."
+claim_granularity: within_family
+replication_class: cross_concept_replication
+taxonomy_version: rdv_taxonomy_v0.1
+
+model: gemma-2-2b
+sae_release: gemma-scope-2b-pt-res-canonical
+sae_id: layer_12/width_16k/canonical
+hook_point: blocks.12.hook_resid_post
+
+target_concept: punctuation
+near_controls: [digit, capitalized]
+far_controls: [exact_the, ends_with_ing, is_pure_alphabetic]
+
+intervention: single_feature_ablation
+n_prompts: 12
+max_len: 16
+seed: 46

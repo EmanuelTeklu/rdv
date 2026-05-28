@@ -1,0 +1,28 @@
+claim_id: cal_exact_the_within_v1
+paper: "rdv calibration diagnostic (within-family hard test)"
+claim_text: "Calibration diagnostic: an exact-'the'-token detector SAE feature, tested against within-family function-word neighbours (exact_of, exact_and). This probes whether LOFO can separate within-family function words; expected to be harder than cross-family because LOFO removes the lex_function_word universal component, leaving similar residuals for exact_the and exact_of."
+claim_granularity: within_family
+replication_class: calibration_within_family_diagnostic
+taxonomy_version: rdv_taxonomy_v0.1
+
+model: gpt2
+sae_release: gpt2-small-res-jb
+sae_id: blocks.8.hook_resid_pre
+hook_point: blocks.8.hook_resid_pre
+
+target_concept: exact_the
+# WITHIN-FAMILY near-controls (same lexical_function_word family).
+# By LOFO design, the family universal is removed, so near residual is
+# expected to be HIGH unless the SAE has truly distinct features per token.
+near_controls:
+  - exact_of
+  - exact_and
+far_controls:
+  - digit
+  - punctuation
+  - capitalized
+
+intervention: single_feature_ablation
+n_prompts: 40
+max_len: 48
+seed: 46

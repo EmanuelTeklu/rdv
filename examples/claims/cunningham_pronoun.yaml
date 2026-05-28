@@ -1,0 +1,38 @@
+# Cunningham et al. (2023) "Sparse Autoencoders Find Highly Interpretable
+# Features" claim on Pythia-70m L3.
+#
+# Replication class: close_public — same paradigm family (Anthropic-style L1
+# residual SAE) on Pythia, same layer used in the original; specific feature
+# re-identified via hub-cascade-masked MD-top-1 on the public SAE.
+#
+# Run:
+#   rdv validate examples/claims/cunningham_pronoun.yaml \
+#       --out reports/cunningham_pronoun/
+
+claim_id: cunningham_subject_pronoun_v1
+paper: "Cunningham et al. (2023) Sparse Autoencoders Find Highly Interpretable Features"
+claim_text: "Feature X represents subject-pronoun identification"
+claim_granularity: within_family
+replication_class: close_public
+taxonomy_version: rdv_taxonomy_v0.1
+
+model: pythia-70m-deduped
+sae_release: pythia-70m-deduped-res-sm
+sae_id: blocks.3.hook_resid_post
+hook_point: blocks.3.hook_resid_post
+
+target_concept: subject_pronoun
+near_controls:
+  - object_pronoun
+  - possessive_pronoun
+  - demonstrative
+  - wh_pronoun
+far_controls:
+  - exact_the
+  - exact_of
+  - digit
+
+intervention: single_feature_ablation
+n_prompts: 40
+max_len: 48
+seed: 46

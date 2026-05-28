@@ -1,0 +1,28 @@
+claim_id: cal_gemma_synth_negative_random_feature_v1
+paper: "Synthetic negative control — random SAE feature claimed as digit detector"
+claim_text: "SAE feature #7777 (chosen arbitrarily, NOT the MD-top-1 digit detector) is claimed to be the digit-detector feature on Gemma-Scope-2b L12 (width 16k). RDV should NOT return fine_grained_valid for this claim — if it does, LOFO is artifacting on Gemma."
+claim_granularity: within_family
+replication_class: synthetic_negative_control
+taxonomy_version: rdv_taxonomy_v0.1
+
+model: gemma-2-2b
+sae_release: gemma-scope-2b-pt-res-canonical
+sae_id: layer_12/width_16k/canonical
+hook_point: blocks.12.hook_resid_post
+
+# Force the target feature to be a randomly-chosen feature (NOT MD-top-1).
+# Other concepts still use MD-top-1 selection.
+feature_ids: [7777]
+
+target_concept: digit
+near_controls:
+  - capitalized
+  - punctuation
+far_controls:
+  - exact_the
+  - is_pure_alphabetic
+
+intervention: single_feature_ablation
+n_prompts: 12
+max_len: 16
+seed: 46

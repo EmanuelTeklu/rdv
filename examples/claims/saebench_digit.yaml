@@ -1,0 +1,26 @@
+claim_id: saebench_digit_v1
+paper: "Karvonen et al. SAEBench — digit task"
+claim_text: "SAE feature X is the digit-detector concept"
+claim_granularity: within_family
+replication_class: direct
+taxonomy_version: rdv_taxonomy_v0.1
+
+model: gpt2
+sae_release: gpt2-small-res-jb
+sae_id: blocks.8.hook_resid_pre
+hook_point: blocks.8.hook_resid_pre
+
+target_concept: digit
+near_controls:
+  - single_char
+  - length_gt_5
+far_controls:
+  - capitalized
+  - exact_the
+  - exact_of
+  - punctuation
+
+intervention: single_feature_ablation
+n_prompts: 40
+max_len: 48
+seed: 46

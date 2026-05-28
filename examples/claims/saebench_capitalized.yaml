@@ -1,0 +1,42 @@
+# Karvonen et al. SAEBench discriminative-task validity claim.
+#
+# SAEBench evaluates SAEs on tokenizer-derived discriminative tasks. A
+# "capitalized" probe task implicitly claims that an SAE's top feature(s)
+# for capitalization detect the capitalized-token concept specifically.
+#
+# The audit asks: does single-feature ablation on this SAE distinguish
+# capitalization-tokens from other token-morphology concepts (within the
+# orthographic-case family) and from across-family concepts (digits, lexical)?
+#
+# Replication class: direct — the public JB SAE used here is the one
+# SAEBench evaluates against.
+#
+# Run:
+#   rdv validate examples/claims/saebench_capitalized.yaml --out reports/saebench_cap/
+
+claim_id: saebench_capitalized_v1
+paper: "Karvonen et al. SAEBench"
+claim_text: "SAE feature X is the capitalization-detector concept"
+claim_granularity: within_family
+replication_class: direct
+taxonomy_version: rdv_taxonomy_v0.1
+
+model: gpt2
+sae_release: gpt2-small-res-jb
+sae_id: blocks.8.hook_resid_pre
+hook_point: blocks.8.hook_resid_pre
+
+target_concept: capitalized
+near_controls:
+  - has_internal_upper
+  - starts_with_lower
+far_controls:
+  - digit
+  - exact_the
+  - punctuation
+  - alphanumeric
+
+intervention: single_feature_ablation
+n_prompts: 40
+max_len: 48
+seed: 46

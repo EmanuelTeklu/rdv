@@ -1,0 +1,50 @@
+# A worked-example rdv claim file. This audits the Marks Sparse Feature
+# Circuits (2024) subject-verb agreement attribution as a representative
+# "single-feature concept attribution" claim under the audit charter.
+#
+# Replication class: close_public — same SAE paradigm (Anthropic-L1 residual)
+# at the same model + layer as Marks SFC; specific feature re-identified via
+# hub-cascade-masked MD-top-1 on the public JB SAE.
+#
+# Run:
+#   rdv validate examples/claims/marks_sfc_subject_verb.yaml --out reports/marks_sv/
+
+claim_id: marks_sfc_subject_verb_v1
+paper: "Marks et al. (2024) Sparse Feature Circuits (ICLR 2025)"
+claim_text: "Feature X represents singular subject-verb agreement"
+claim_granularity: within_family
+replication_class: close_public
+
+# Preregistered taxonomy. rdv will refuse to validate if this taxonomy_version
+# doesn't load or if any concept below isn't in the taxonomy. This prevents
+# post-hoc family assignment from baking the verdict into the audit.
+taxonomy_version: rdv_taxonomy_v0.1
+
+model: gpt2
+sae_release: gpt2-small-res-jb
+sae_id: blocks.8.hook_resid_pre
+hook_point: blocks.8.hook_resid_pre
+
+target_concept: singular_subj
+# near_controls are concepts in the SAME concept family as the target.
+# Discriminant validity at fine granularity REQUIRES the target to
+# separate from these.
+near_controls:
+  - plural_subj
+  - male_pronoun
+  - female_pronoun
+  - neutral_pronoun
+  - possessive
+  - demonstrative
+# far_controls are in DISTINCT concept families. Discriminant validity at
+# family-level granularity requires the target to separate from these.
+far_controls:
+  - exact_the
+  - exact_of
+  - digit
+  - capitalized
+
+intervention: single_feature_ablation
+n_prompts: 80
+max_len: 48
+seed: 46

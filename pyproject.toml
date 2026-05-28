@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rdv"
+version = "0.1.0"
+description = "Reproducible Discriminant-Validity harness for SAE attribution claims"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Manuel Teklu" }]
+keywords = ["mechanistic-interpretability", "sparse-autoencoder", "construct-validity",
+            "discriminant-validity", "sae", "attribution"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "torch>=2.0",
+    "transformer_lens>=2.0",
+    "sae_lens>=4.0",
+    "datasets>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov>=4.0"]
+
+[project.scripts]
+rdv = "rdv.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

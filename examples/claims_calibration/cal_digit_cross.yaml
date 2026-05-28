@@ -1,0 +1,29 @@
+claim_id: cal_digit_cross_v1
+paper: "rdv calibration positive (cross-family, disjoint near)"
+claim_text: "Calibration positive: a digit-detector SAE feature should be discriminable from morphological non-digit features (capitalized, punctuation) at the residual level."
+claim_granularity: within_family
+replication_class: calibration_positive
+taxonomy_version: rdv_taxonomy_v0.1
+
+model: gpt2
+sae_release: gpt2-small-res-jb
+sae_id: blocks.8.hook_resid_pre
+hook_point: blocks.8.hook_resid_pre
+
+target_concept: digit
+# NEAR: cross-family, TOKEN-LEVEL DISJOINT with target.
+# - capitalized: first-char uppercase letter (digits aren't letters)
+# - punctuation: non-alnum content (digits are alnum)
+near_controls:
+  - capitalized
+  - punctuation
+# FAR: more obviously distinct (lexical / inflectional)
+far_controls:
+  - exact_the
+  - ends_with_ing
+  - is_pure_alphabetic
+
+intervention: single_feature_ablation
+n_prompts: 40
+max_len: 48
+seed: 46

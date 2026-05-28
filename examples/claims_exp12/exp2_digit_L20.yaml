@@ -1,0 +1,20 @@
+claim_id: exp2_digit_L20
+paper: "Exp 2 layer scan — digit at Gemma-Scope L20"
+claim_text: "Off-target floor characterization at layer 20 for digit target."
+claim_granularity: within_family
+replication_class: layer_scan
+taxonomy_version: rdv_taxonomy_v0.1
+
+model: gemma-2-2b
+sae_release: gemma-scope-2b-pt-res-canonical
+sae_id: layer_20/width_16k/canonical
+hook_point: blocks.20.hook_resid_post
+
+target_concept: digit
+near_controls: [capitalized, punctuation]
+far_controls: [exact_the, ends_with_ing, is_pure_alphabetic]
+
+intervention: single_feature_ablation
+n_prompts: 12
+max_len: 16
+seed: 46
